@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Petitou Cafe — Peckham’s Cozy Spot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Global */
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #faf9f7; /* soft cream */
+      color: #5a4a42; /* warm dark brown */
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 249, 247, 0.9); /* translucent cream */
+      padding: 20px 0;
+      border-bottom: 2px solid #c49e74; /* warm tan border */
+      z-index: 1000;
+      backdrop-filter: saturate(180%) blur(8px);
+      box-shadow: 0 2px 6px rgba(180, 150, 100, 0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #8b6d4b;
+      font-weight: 700;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    ul li {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    ul li a {
+      color: #8b6d4b;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      display: inline-block;
+    }
+
+    ul li a:hover {
+      background-color: #c49e74;
+      color: white;
+    }
+
+    ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: #c49e74;
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+
+    ul li a:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      position: relative;
+      padding: 140px 20px 100px;
+      color: #fff;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(139, 109, 75, 0.5); /* warm brown overlay */
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* Fade & slide-up animation */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content h1,
+    .hero-content p {
+      animation: fadeSlideUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+      animation-delay: 0.2s;
+    }
+
+    .hero-content p {
+      font-size: 1.4rem;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+      animation-delay: 0.6s;
+    }
+
+    /* Button style (if you want to add buttons in hero) */
+    .btn-primary {
+      font-size: 1.2rem;
+      padding: 14px 28px;
+      background: #c49e74;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #a67845;
+    }
+
+    /* Sections */
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: #8b6d4b;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      padding: 60px 0;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .menu-items {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .menu-item {
+      background: #f7f3eb;
+      border-radius: 12px;
+      padding: 25px 20px;
+      box-shadow: 0 6px 12px rgba(196, 158, 116, 0.15);
+      width: 280px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(196, 158, 116, 0.35);
+    }
+
+    .menu-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: #a67845;
+    }
+
+    .menu-item p {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      color: #6a5a44;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #c49e74;
+    }
+
+    /* About Section */
+    .about-section {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      background: #fff;
+      padding: 40px 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(196, 158, 116, 0.15);
+      text-align: center;
+      color: #5a4a42;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding-bottom: 60px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      background: #faf6f3;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(196, 158, 116, 0.15);
+      padding: 30px 15px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(196, 158, 116, 0.15);
+      object-fit: cover;
+      height: 180px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding-bottom: 60px;
+      max-width: 480px;
+      margin: 0 auto 60px;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      margin-bottom: 30px;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #8b6d4b;
+      text-align: left;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #d6c6b8;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+      margin-bottom: 20px;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: #a67845;
+      background-color: #f7f3eb;
+    }
+
+    form button {
+      background-color: #a67845;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+      font-size: 1.1rem;
+    }
+
+    form button:hover {
+      background-color: #c49e74;
+    }
+
+    /* Map Container */
+    .map-container {
+      margin-top: 40px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(196, 158, 116, 0.15);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 250px;
+      border: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: #faf9f7;
+      padding: 25px 0;
+      text-align: center;
+      border-top: 2px solid #c49e74;
+      color: #5a4a42;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      ul {
+        flex-direction: column;
+        gap: 12px;
+        padding: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Petitou Cafe</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-section" aria-label="Hero image showing the front of Petitou Cafe">
+  <div class="hero-content">
+    <h1>Welcome to Petitou Cafe</h1>
+    <p>Cozy up with our freshly brewed coffee & homemade treats in the heart of Peckham</p>
+  </div>
+</section>
+
+<section id="about" class="about-section" aria-label="About Petitou Cafe">
+  <h2>About Us</h2>
+  <p>
+    Nestled in Peckham, Petitou Cafe offers a warm and inviting atmosphere where locals and visitors enjoy specialty coffees, delicious pastries, and friendly service.
+  </p>
+</section>
+
+<section id="menu" class="menu-section" aria-label="Petitou Cafe menu">
+  <h2>Our Menu</h2>
+  <div class="menu-items">
+    <article class="menu-item">
+      <h3>Espresso</h3>
+      <p>Rich and bold espresso made from premium beans.</p>
+      <div class="price">£2.50</div>
+    </article>
+    <article class="menu-item">
+      <h3>Flat White</h3>
+      <p>Creamy and smooth coffee with velvety steamed milk.</p>
+      <div class="price">£3.00</div>
+    </article>
+    <article class="menu-item">
+      <h3>Croissant</h3>
+      <p>Flaky, buttery croissant baked fresh every morning.</p>
+      <div class="price">£2.00</div>
+    </article>
+    <article class="menu-item">
+      <h3>Blueberry Muffin</h3>
+      <p>Soft muffin bursting with fresh blueberries.</p>
+      <div class="price">£2.20</div>
+    </article>
+  </div>
+</section>
+
+<section id="gallery" class="gallery-section" aria-label="Gallery of Petitou Cafe photos">
+  <h2>Gallery</h2>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Latte art in Petitou Cafe" />
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Front of Petitou Cafe" />
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Pastries on display" />
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Coffee cup on table" />
+  </div>
+</section>
+
+<section id="contact" class="contact-section" aria-label="Contact Petitou Cafe">
+  <h2>Contact Us</h2>
+  <form action="https://formspree.io/f/xblkqenv" method="POST">
+    <label for="name">Your Name</label>
+    <input type="text" id="name" name="name" required placeholder="Your full name" />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="_replyto" required placeholder="you@example.com" />
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" required placeholder="Write your message here..."></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps?q=petitou%20cafe%20peckham&output=embed"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Petitou Cafe, Peckham</p>
+</footer>
+
+</body>
+</html>
